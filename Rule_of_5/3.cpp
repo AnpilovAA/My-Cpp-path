@@ -25,6 +25,9 @@ class IntBuffer{
             for (size_t i = 0; i < other.size_; ++i){
                 newArray[i] = other.data_[i];
            }
+           delete[] data_;
+           data_ = newArray;
+           size_ = other.size_;
            return *this;
         }
         int& at(size_t i) {return data_[i];}
