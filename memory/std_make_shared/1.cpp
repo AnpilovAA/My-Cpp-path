@@ -34,11 +34,11 @@ class Weapon{
         float getDamage() const{
             return damage_;
         }
-        std::string getWeapon() const{
+        std::string getWeaponName() const{
             return weaponName_;
         }
-}
-
+        ~Weapon() {std::cout << "destroyd" << std::endl;}
+};
 
 
 int main(){
@@ -55,5 +55,12 @@ int main(){
     }
     std::cout << a.use_count() << "\n";
     //B. part
-
+    auto sword = std::make_shared<Weapon>(1, 5.4, "Wood sword");
+    auto inventory = sword;
+    auto slot = sword;
+    {
+        inventory.reset();
+        std::cout << slot->getWeaponName() << std::endl;
+        std::cout << slot.use_count() << std::endl;
+    }
 }
