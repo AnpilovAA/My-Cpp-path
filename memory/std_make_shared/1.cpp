@@ -37,7 +37,7 @@ class Weapon{
         std::string getWeaponName() const{
             return weaponName_;
         }
-        ~Weapon() {std::cout << "destroyd" << std::endl;}
+        ~Weapon() {std::cout << "destroyed" << std::endl;}
 };
 
 
