@@ -42,7 +42,5 @@ int main(){
     std::cout << maxOf(std::string("1"), std::string("5")) << std::endl;
     Weapon a(1, 5.4f, "Wood sword");
     Weapon b(2, 9.0f, "Iron sword");
-    auto result_a = operator>(a, b);
-    auto result_b = operator>(a, b);
-    std::cout << maxOf(result_a, result_b) << std::endl;
+    std::cout << maxOf(a, b).getWeaponName() << std::endl;
 };
