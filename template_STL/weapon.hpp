@@ -12,6 +12,8 @@ class Weapon{
             :weight_(weight), damage_(damage), weaponName_(weaponName)
             {
             }
+        Weapon(Weapon&& other) noexcept = default;
+        Weapon& operator=(Weapon&& other) noexcept = default;
         int getWeight() const {return weight_;}
         float getDamage() const {return damage_;}
         std::string getWeaponName() const {return weaponName_;}
