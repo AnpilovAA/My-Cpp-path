@@ -2,39 +2,39 @@
 #include "weapon.hpp"
 #include <unordered_map>
 #include <string>
+#include <iostream>
 
 
 class Inventory{
     std::unordered_map<std::string, Weapon> items_;
     public:
         bool add(Weapon item){
-            auto findItem = items_.find(item.getWeaponName());
-            if (findItem != items_.end()){
-                auto weaponName = item.getDamage();
-                items_.emplace(weaponName, item);
-                return true;
-            } else {
+            auto key = item.getWeaponName();
+            if (items_.find(key) != items_.end()){
                 return false;
+            } else {
+                items_.emplace(std::move(key), std::move(item));
+                return true;
             }
         }
         bool remove(const std::string& name){
-            auto wName = items_.find(name);
-            if (name == wName->second.getWeaponName()){
-                items_.erase(name);
-                return true;
-            } else {
-                return false;
-            }
-        }
+           return items_.erase(name) > 0;
+        } 
         const Weapon* find(const std::string& name) const{
-            auto itemName = items_.find(name);
-            if (itemName != items_.end()){
+            auto it = items_.find(name);
+            if (it == items_.end()){
                 return nullptr;
             } else {
-                auto pWeapon = itemName->second; 
-                return *pWeapon;
+                return &(it->second);
             }
         }
-        void printAll() const;
-        size_t size() const;
+        void printAll() const{
+            for (const auto& [name, weapon]: items_){
+                std::cout << name << "\t";
+                std::cout << "Damage: " << weapon.getDamage() << " Weigth: " << weapon.getWeight() << std::endl;
+            }
+        }
+        size_t size() const{
+            return items_.size();
+        }
 };
